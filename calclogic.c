@@ -43,3 +43,18 @@ void print_results(int* results, unsigned num_operations)
         printf("Ответ №%u: %d\n", i + 1, results[i]);
     }
 }
+
+
+char* decode_res_str(int* results, char* res_str, unsigned num_operations, int k)
+{
+   for (unsigned i = 0; i <= num_operations; ++i)
+   {
+       if (i == num_operations)
+           res_str[i] = '\0';
+
+       else
+	   res_str[i] = results[i] - k;
+   }
+
+   return res_str;
+}

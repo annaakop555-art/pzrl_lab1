@@ -26,6 +26,22 @@ int main(int argc, char** argv)
     
     results = calc_expressions(results, operations, num_symbols);    
     print_results(results, num_operations);
+    
+    char* temp_res_str = (char*)malloc((num_operations + 1) * sizeof(char));
+    if (!temp_res_str)
+    {
+        printf("Мало памяти для дешифрования.\n");
+	exit(1);
+    }
+    char* res_str = temp_res_str;
+
+    res_str = decode_res_str(results, res_str, num_operations, atoi(argv[argc - 1]));
+
+    printf("Результат: %s\n",res_str);
+
+    free(results);
+    free(res_str);
+
 
     return 0;
 }
