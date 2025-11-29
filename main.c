@@ -1,16 +1,11 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include "calclogic.h"
-
+#include "validator.h"
 
 int main(int argc, char** argv)
 {   
-    if (argc < 6 || argc % 3 != 0)	    
-    {
-	    printf("Мало аргументов\n");
-
-	    return 1;
-    }
+    input_validate(argc, argv);
 
     char** operations = argv + 1;
     unsigned num_symbols = argc - 3;
