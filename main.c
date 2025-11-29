@@ -3,6 +3,7 @@
 #include "calclogic.h"
 #include "validator.h"
 
+
 int main(int argc, char** argv)
 {   
     input_validate(argc, argv);
@@ -19,7 +20,8 @@ int main(int argc, char** argv)
     }
     int* results = temp;
     
-    results = calc_expressions(results, operations, num_symbols);    
+    results = calc_expressions(results, operations, num_symbols);
+
     print_results(results, num_operations);
     
     char* temp_res_str = (char*)malloc((num_operations + 1) * sizeof(char));
@@ -36,7 +38,6 @@ int main(int argc, char** argv)
 
     free(results);
     free(res_str);
-
 
     return 0;
 }

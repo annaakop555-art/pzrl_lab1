@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include "validator.h"
 
+
 static int num_el_validate(int argc)
 {
     if (argc < 6 || argc % 3 != 0)
